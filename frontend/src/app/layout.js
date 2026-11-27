@@ -1,16 +1,23 @@
 import "./globals.css";
+import Sidebar from "../components/layout/sidebar";
 
 export const metadata = {
   title: "MediChannel",
-  description: "Hospital channelling and appointment system",
+  description: "Hospital channelling and appointment system"
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        {children}
+        <Sidebar />
+
+        <main className="mc-main-content">
+          {children}
+        </main>
       </body>
     </html>
   );
 }
+
+

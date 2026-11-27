@@ -30,14 +30,13 @@ export default function AdminDashboard() {
             <p>Create and manage staff accounts.</p>
           </a>
 
-          <a href="/admin/audit-logs" className="admin-card">
+          <div className="admin-card">
             <span>📋</span>
             <h3>Audit Log</h3>
             <p>View administrative activity records.</p>
-          </a>
+          </div>
         </div>
       </section>
     </main>
   );
 }
-
