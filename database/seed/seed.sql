@@ -9,8 +9,8 @@ BEGIN;
 
 -- 1. USERS (6)
 INSERT INTO users (
-    id, full_name, email_encrypted, email_lookup_hash,
-    password_hash, role, is_active
+    id, full_name, email_ciphertext, email_lookup_hash,
+    password_hash, role, active
 )
 VALUES
     (1, 'System Administrator', 'DEMO_ENCRYPTED_ADMIN_EMAIL',
@@ -40,8 +40,8 @@ VALUES
 
 -- 2. PATIENTS (2)
 INSERT INTO patients (
-    id, user_id, nic_encrypted, nic_lookup_hash,
-    date_of_birth, gender, phone_encrypted, address_encrypted
+    id, user_id, nic_ciphertext, nic_lookup_hash,
+    date_of_birth, gender, phone_ciphertext, address_ciphertext
 )
 VALUES
     (1, 5, 'DEMO_ENCRYPTED_NIC_1',
@@ -71,12 +71,12 @@ VALUES
 -- 4. DOCTORS (2)
 INSERT INTO doctors (
     id, user_id, specialisation_id,
-    qualification, experience_years,
-    consultation_fee, is_active
+    slmc_number, qualifications, experience_years,
+    consultation_fee, bio, is_active
 )
 VALUES
-    (1, 3, 1, 'MBBS, MD Cardiology', 12, 2500.00, TRUE),
-    (2, 4, 2, 'MBBS, MD Dermatology', 8, 3000.00, TRUE);
+    (1, 3, 1, 'SLMC-DEMO-001', 'MBBS, MD Cardiology', 12, 2500.00, 'Cardiology specialist', TRUE),
+    (2, 4, 2, 'SLMC-DEMO-002', 'MBBS, MD Dermatology', 8, 3000.00, 'Dermatology specialist', TRUE);
 
 
 -- 5. ROOMS (2)
@@ -252,7 +252,7 @@ VALUES
 
 -- 14. AUDIT LOGS (3)
 INSERT INTO audit_logs (
-    id, actor_user_id, action, entity_type, entity_id
+    id, actor_user_id, action, target_type, target_id
 )
 VALUES
     (1, 1, 'SYSTEM_INITIALIZED', 'SYSTEM', NULL),

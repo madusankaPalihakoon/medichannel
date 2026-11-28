@@ -3,6 +3,10 @@ server:
   forward-headers-strategy: framework
 
 spring:
+  config:
+    import:
+      - optional:file:../.env[.properties]
+      - optional:file:.env[.properties]
   application:
     name: medichannel-api
   datasource:
@@ -11,10 +15,11 @@ spring:
     password: ${DB_PASSWORD:medichannel_user}
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: ${JPA_DDL_AUTO:validate}
     open-in-view: false
     properties:
       hibernate:
+        default_schema: public
         jdbc:
           time_zone: Asia/Colombo
   jackson:

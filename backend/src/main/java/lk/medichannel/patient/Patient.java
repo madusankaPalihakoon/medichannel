@@ -3,6 +3,7 @@ package lk.medichannel.patient;
 
 import jakarta.persistence.*;
 import java.time.Instant;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "patients")
@@ -21,8 +22,8 @@ public class Patient {
     @Column(name = "nic_lookup_hash", nullable = false, unique = true, length = 64)
     private String nicLookupHash;
 
-    @Column(name = "date_of_birth_ciphertext", nullable = false, columnDefinition = "TEXT")
-    private String dateOfBirthEncrypted;
+    @Column(name = "date_of_birth", nullable = false)
+    private LocalDate dateOfBirth;
 
     @Column(name = "gender", length = 20)
     private String gender;
@@ -71,12 +72,12 @@ public class Patient {
         this.nicLookupHash = value;
     }
 
-    public String getDateOfBirthEncrypted() {
-        return dateOfBirthEncrypted;
+    public LocalDate getDateOfBirth() {
+        return dateOfBirth;
     }
 
-    public void setDateOfBirthEncrypted(String value) {
-        this.dateOfBirthEncrypted = value;
+    public void setDateOfBirth(LocalDate value) {
+        this.dateOfBirth = value;
     }
 
     public String getGender() {

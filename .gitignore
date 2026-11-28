@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+!.env.local.example
 *.pem
 *.key
 
@@ -19,6 +20,7 @@ target/
 *.class
 *.jar
 .mvn/wrapper/maven-wrapper.jar
+*.tsbuildinfo
 
 # IDE / OS
 .idea/
@@ -34,3 +36,4 @@ playwright-report/
 # Local data
 postgres-data/
 *.log
+/scripts

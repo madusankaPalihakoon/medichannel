@@ -1,7 +1,7 @@
 -- =========================================================
 -- MediChannel Hospital Channelling System
 -- PostgreSQL Database Schema
--- Database: medichannel_db
+-- Database: medichannel
 -- Total Tables: 14
 -- Timezone: Asia/Colombo
 -- =========================================================
@@ -13,13 +13,16 @@ SET TIME ZONE 'Asia/Colombo';
 -- 1. USERS
 CREATE TABLE users (
                        id BIGSERIAL PRIMARY KEY,
-                       full_name VARCHAR(150) NOT NULL,
-                       email_encrypted TEXT NOT NULL,
-                       email_lookup_hash CHAR(64) NOT NULL UNIQUE,
+                       full_name TEXT,
+                       email_ciphertext TEXT NOT NULL,
+                       email_lookup_hash VARCHAR(64) NOT NULL UNIQUE,
                        password_hash TEXT NOT NULL,
                        role VARCHAR(20) NOT NULL
                            CHECK (role IN ('ADMIN', 'MANAGER', 'DOCTOR', 'CUSTOMER')),
-                       is_active BOOLEAN NOT NULL DEFAULT TRUE,
+                       active BOOLEAN NOT NULL DEFAULT TRUE,
+                       failed_login_attempts INTEGER NOT NULL DEFAULT 0,
+                       locked_until TIMESTAMPTZ,
+                       password_change_required BOOLEAN NOT NULL DEFAULT FALSE,
                        created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
                        updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -28,12 +31,12 @@ CREATE TABLE users (
 CREATE TABLE patients (
                           id BIGSERIAL PRIMARY KEY,
                           user_id BIGINT NOT NULL UNIQUE,
-                          nic_encrypted TEXT,
-                          nic_lookup_hash CHAR(64) UNIQUE,
-                          date_of_birth DATE,
+                          nic_ciphertext TEXT NOT NULL,
+                          nic_lookup_hash VARCHAR(64) UNIQUE,
+                          date_of_birth DATE NOT NULL,
                           gender VARCHAR(20),
-                          phone_encrypted TEXT,
-                          address_encrypted TEXT,
+                          phone_ciphertext TEXT NOT NULL,
+                          address_ciphertext TEXT NOT NULL,
                           created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
                           CONSTRAINT fk_patients_user
@@ -56,12 +59,15 @@ CREATE TABLE doctors (
                          id BIGSERIAL PRIMARY KEY,
                          user_id BIGINT NOT NULL UNIQUE,
                          specialisation_id BIGINT NOT NULL,
-                         qualification VARCHAR(200),
-                         experience_years INTEGER
+                         slmc_number VARCHAR(30) NOT NULL UNIQUE,
+                         qualifications TEXT NOT NULL,
+                         experience_years INTEGER NOT NULL
                              CHECK (experience_years >= 0),
                          consultation_fee NUMERIC(12,2) NOT NULL
                              CHECK (consultation_fee >= 0),
+                         bio TEXT,
                          is_active BOOLEAN NOT NULL DEFAULT TRUE,
+                         created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
                          CONSTRAINT fk_doctors_user
                              FOREIGN KEY (user_id)
@@ -361,8 +367,9 @@ CREATE TABLE audit_logs (
                             id BIGSERIAL PRIMARY KEY,
                             actor_user_id BIGINT,
                             action VARCHAR(100) NOT NULL,
-                            entity_type VARCHAR(100),
-                            entity_id BIGINT,
+                            target_type VARCHAR(100),
+                            target_id VARCHAR(255),
+                            ip_address VARCHAR(64),
                             created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
                             CONSTRAINT fk_audit_actor

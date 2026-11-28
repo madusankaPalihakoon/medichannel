@@ -3,12 +3,15 @@ erDiagram
 
     USERS {
         bigint id PK
-        varchar full_name
-        text email_encrypted
-        char email_lookup_hash UK
+        text full_name
+        text email_ciphertext
+        varchar email_lookup_hash UK
         text password_hash
         varchar role
-        boolean is_active
+        boolean active
+        integer failed_login_attempts
+        timestamptz locked_until
+        boolean password_change_required
         timestamptz created_at
         timestamptz updated_at
     }
@@ -16,12 +19,12 @@ erDiagram
     PATIENTS {
         bigint id PK
         bigint user_id FK, UK
-        text nic_encrypted
-        char nic_lookup_hash UK
+        text nic_ciphertext
+        varchar nic_lookup_hash UK
         date date_of_birth
         varchar gender
-        text phone_encrypted
-        text address_encrypted
+        text phone_ciphertext
+        text address_ciphertext
         timestamptz created_at
     }
 
@@ -36,10 +39,13 @@ erDiagram
         bigint id PK
         bigint user_id FK, UK
         bigint specialisation_id FK
-        varchar qualification
+        varchar slmc_number UK
+        text qualifications
         integer experience_years
         numeric consultation_fee
+        text bio
         boolean is_active
+        timestamptz created_at
     }
 
     ROOMS {
@@ -135,8 +141,9 @@ erDiagram
         bigint id PK
         bigint actor_user_id FK
         varchar action
-        varchar entity_type
-        bigint entity_id
+        varchar target_type
+        varchar target_id
+        varchar ip_address
         timestamptz created_at
     }
 

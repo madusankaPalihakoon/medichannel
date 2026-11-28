@@ -29,18 +29,44 @@ Full-stack group project for IT404050 Full Stack Development.
 git clone <YOUR_GITHUB_REPOSITORY_URL>
 cd medichannel
 cp .env.example .env
+cp frontend/.env.local.example frontend/.env.local
 ```
 Fill `.env` with local development secrets. Never commit `.env`.
 
 ### 2. Start PostgreSQL
-```bash
-docker compose -f infra/docker-compose.yml up -d postgres
+Start the PostgreSQL service installed on Windows, then run the repository setup script from PowerShell:
+
+```powershell
+.\scripts\setup-local-postgres.ps1
 ```
+
+The script asks for the PostgreSQL administrator password, then creates or
+updates the application role using `DB_PASSWORD` from `.env`, creates the local
+database when needed, applies the schema and migrations in order, grants the
+application permissions after the tables exist, and verifies the required
+tables. Add `-Seed` only if you want demo data:
+
+```powershell
+.\scripts\setup-local-postgres.ps1 -Seed
+```
+
+If PowerShell blocks local scripts, allow it only for the current terminal:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+```
+
+If PostgreSQL is installed in a non-standard location, set
+`POSTGRES_BIN_PATH` in `.env`, or pass the path directly with
+`-PostgresBinPath "D:\path\to\postgres\bin"`.
+
+Docker Compose remains available as an optional container-based alternative in
+`infra/docker-compose.yml`, but it is not required for local development.
 
 ### 3. Start the backend
 ```bash
 cd backend
-./mvnw spring-boot:run
+mvn spring-boot:run
 ```
 The API is intended to run at `http://localhost:8080`.
 
@@ -51,6 +77,9 @@ npm install
 npm run dev
 ```
 The frontend is intended to run at `http://localhost:3000`.
+
+On Windows, use `mvn -f backend\pom.xml spring-boot:run` from the repository
+root if Maven is not available through the `backend` directory.
 
 ## Environment variables
 See `.env.example`. Configure matching values in the frontend and backend deployment environments. Production secrets must be configured through the hosting provider, not committed to Git.
