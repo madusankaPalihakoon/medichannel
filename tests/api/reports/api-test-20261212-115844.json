@@ -1,0 +1,1453 @@
+{
+  "application": "MediChannel",
+  "baseUrl": "https://api.medichannel.online",
+  "runId": "20261212-115844",
+  "startedAtUtc": "2026-12-12T11:59:25.4585701Z",
+  "writesEnabled": true,
+  "destructiveEnabled": false,
+  "generatedCustomer": {
+    "email": "api.test.20261212115844@medichannel.local",
+    "nic": "199001956764",
+    "passwordSavedSeparately": true
+  },
+  "summary": {
+    "total": 69,
+    "passed": 63,
+    "failed": 6,
+    "skipped": 0,
+    "routesInInventory": 120,
+    "routesExecuted": 41
+  },
+  "results": [
+    {
+      "name": "Actuator health",
+      "method": "GET",
+      "path": "/actuator/health",
+      "role": "anonymous",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 1176
+    },
+    {
+      "name": "CSRF bootstrap",
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "role": "anonymous",
+      "expectedStatus": "204",
+      "actualStatus": 204,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 825
+    },
+    {
+      "name": "Public notices",
+      "method": "GET",
+      "path": "/api/notices",
+      "role": "anonymous",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 807
+    },
+    {
+      "name": "Public doctors",
+      "method": "GET",
+      "path": "/api/doctors/public",
+      "role": "anonymous",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 846
+    },
+    {
+      "name": "Public doctor search",
+      "method": "GET",
+      "path": "/api/doctors/public/search?name=doctor",
+      "role": "anonymous",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 812
+    },
+    {
+      "name": "Active doctors",
+      "method": "GET",
+      "path": "/api/doctors/active",
+      "role": "anonymous",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 867
+    },
+    {
+      "name": "Doctor keyword search",
+      "method": "GET",
+      "path": "/api/doctors/search?keyword=doctor",
+      "role": "anonymous",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 800
+    },
+    {
+      "name": "Public specialisations",
+      "method": "GET",
+      "path": "/api/specialisations",
+      "role": "anonymous",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 876
+    },
+    {
+      "name": "Specialisation search",
+      "method": "GET",
+      "path": "/api/specialisations/search?name=medicine",
+      "role": "anonymous",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 853
+    },
+    {
+      "name": "Public sessions",
+      "method": "GET",
+      "path": "/api/sessions",
+      "role": "anonymous",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 865
+    },
+    {
+      "name": "Session availability",
+      "method": "GET",
+      "path": "/api/sessions/availability",
+      "role": "anonymous",
+      "expectedStatus": "200",
+      "actualStatus": 400,
+      "passed": false,
+      "status": "failed",
+      "message": "{\"message\":\"The request format or parameter value is invalid.\"}",
+      "durationMs": 823
+    },
+    {
+      "name": "Rooms unauthenticated",
+      "method": "GET",
+      "path": "/api/rooms",
+      "role": "anonymous",
+      "expectedStatus": "401,403",
+      "actualStatus": 401,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 869
+    },
+    {
+      "name": "Register generated customer",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "role": "CUSTOMER",
+      "expectedStatus": "201",
+      "actualStatus": 201,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 801
+    },
+    {
+      "name": "Customer current user",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "role": "CUSTOMER",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 366
+    },
+    {
+      "name": "Customer websocket token",
+      "method": "GET",
+      "path": "/api/auth/websocket-token",
+      "role": "CUSTOMER",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 336
+    },
+    {
+      "name": "Customer patient profile",
+      "method": "GET",
+      "path": "/api/patients/me",
+      "role": "CUSTOMER",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 375
+    },
+    {
+      "name": "Update customer profile",
+      "method": "PUT",
+      "path": "/api/patients/me",
+      "role": "CUSTOMER",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 386
+    },
+    {
+      "name": "Customer appointments",
+      "method": "GET",
+      "path": "/api/appointments/mine",
+      "role": "CUSTOMER",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 356
+    },
+    {
+      "name": "Customer feedback",
+      "method": "GET",
+      "path": "/api/feedback/mine",
+      "role": "CUSTOMER",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 347
+    },
+    {
+      "name": "Customer notifications",
+      "method": "GET",
+      "path": "/api/notifications/mine",
+      "role": "CUSTOMER",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 328
+    },
+    {
+      "name": "Customer cannot access admin",
+      "method": "GET",
+      "path": "/api/admin/users",
+      "role": "CUSTOMER",
+      "expectedStatus": "403",
+      "actualStatus": 403,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 308
+    },
+    {
+      "name": "Customer cannot access manager",
+      "method": "GET",
+      "path": "/api/manager/overview",
+      "role": "CUSTOMER",
+      "expectedStatus": "403",
+      "actualStatus": 403,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 307
+    },
+    {
+      "name": "Login ADMIN",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "role": "ADMIN",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 592
+    },
+    {
+      "name": "Admin current user",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "role": "ADMIN",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 330
+    },
+    {
+      "name": "Admin user list",
+      "method": "GET",
+      "path": "/api/admin/users?page=0&size=100",
+      "role": "ADMIN",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 331
+    },
+    {
+      "name": "Admin audit logs",
+      "method": "GET",
+      "path": "/api/admin/audit-logs?page=0&size=25",
+      "role": "ADMIN",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 339
+    },
+    {
+      "name": "Admin doctors",
+      "method": "GET",
+      "path": "/api/doctors",
+      "role": "ADMIN",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 322
+    },
+    {
+      "name": "Admin rooms",
+      "method": "GET",
+      "path": "/api/rooms",
+      "role": "ADMIN",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 312
+    },
+    {
+      "name": "Admin sessions",
+      "method": "GET",
+      "path": "/api/sessions",
+      "role": "ADMIN",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 325
+    },
+    {
+      "name": "Admin appointments",
+      "method": "GET",
+      "path": "/api/appointments",
+      "role": "ADMIN",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 303
+    },
+    {
+      "name": "Admin payments",
+      "method": "GET",
+      "path": "/api/payments",
+      "role": "ADMIN",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 326
+    },
+    {
+      "name": "Admin payment revenue total",
+      "method": "GET",
+      "path": "/api/payments/revenue/total",
+      "role": "ADMIN",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 315
+    },
+    {
+      "name": "Admin payment revenue",
+      "method": "GET",
+      "path": "/api/payments/revenue",
+      "role": "ADMIN",
+      "expectedStatus": "200",
+      "actualStatus": 400,
+      "passed": false,
+      "status": "failed",
+      "message": "{\"message\":\"The request format or parameter value is invalid.\"}",
+      "durationMs": 287
+    },
+    {
+      "name": "Admin payment report",
+      "method": "GET",
+      "path": "/api/payments/report",
+      "role": "ADMIN",
+      "expectedStatus": "200",
+      "actualStatus": 400,
+      "passed": false,
+      "status": "failed",
+      "message": "{\"message\":\"The request format or parameter value is invalid.\"}",
+      "durationMs": 310
+    },
+    {
+      "name": "Admin cannot access cashier",
+      "method": "GET",
+      "path": "/api/cashier/payments",
+      "role": "ADMIN",
+      "expectedStatus": "403",
+      "actualStatus": 403,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 280
+    },
+    {
+      "name": "Create API test specialisation",
+      "method": "POST",
+      "path": "/api/specialisations",
+      "role": "ADMIN",
+      "expectedStatus": "201",
+      "actualStatus": 201,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 326
+    },
+    {
+      "name": "Create API test room",
+      "method": "POST",
+      "path": "/api/rooms",
+      "role": "ADMIN",
+      "expectedStatus": "201",
+      "actualStatus": 201,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 333
+    },
+    {
+      "name": "Create MANAGER test account",
+      "method": "POST",
+      "path": "/api/admin/users",
+      "role": "ADMIN",
+      "expectedStatus": "201",
+      "actualStatus": 201,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 622
+    },
+    {
+      "name": "Login MANAGER",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "role": "MANAGER",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 589
+    },
+    {
+      "name": "Create CASHIER test account",
+      "method": "POST",
+      "path": "/api/admin/users",
+      "role": "ADMIN",
+      "expectedStatus": "201",
+      "actualStatus": 201,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 652
+    },
+    {
+      "name": "Login CASHIER",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "role": "CASHIER",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 586
+    },
+    {
+      "name": "Create PHARMACY test account",
+      "method": "POST",
+      "path": "/api/admin/users",
+      "role": "ADMIN",
+      "expectedStatus": "201",
+      "actualStatus": 201,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 636
+    },
+    {
+      "name": "Login PHARMACY",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "role": "PHARMACY",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 593
+    },
+    {
+      "name": "Create DOCTOR test account",
+      "method": "POST",
+      "path": "/api/admin/users",
+      "role": "ADMIN",
+      "expectedStatus": "201",
+      "actualStatus": 201,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 645
+    },
+    {
+      "name": "Login DOCTOR",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "role": "DOCTOR",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 648
+    },
+    {
+      "name": "Find API test doctor profile",
+      "method": "GET",
+      "path": "/api/doctors",
+      "role": "ADMIN",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 309
+    },
+    {
+      "name": "Create API test session",
+      "method": "POST",
+      "path": "/api/sessions",
+      "role": "ADMIN",
+      "expectedStatus": "201",
+      "actualStatus": 201,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 470
+    },
+    {
+      "name": "Open API test session",
+      "method": "PATCH",
+      "path": "/api/sessions/1/open",
+      "role": "ADMIN",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 342
+    },
+    {
+      "name": "Create API test appointment",
+      "method": "POST",
+      "path": "/api/appointments",
+      "role": "CUSTOMER",
+      "expectedStatus": "201",
+      "actualStatus": 404,
+      "passed": false,
+      "status": "failed",
+      "message": "{\"message\":\"Patient not found with ID: 35\"}",
+      "durationMs": 351
+    },
+    {
+      "name": "Manager overview",
+      "method": "GET",
+      "path": "/api/manager/overview",
+      "role": "MANAGER",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 407
+    },
+    {
+      "name": "Manager payments",
+      "method": "GET",
+      "path": "/api/manager/payments",
+      "role": "MANAGER",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 313
+    },
+    {
+      "name": "Manager payments page",
+      "method": "GET",
+      "path": "/api/manager/payments/page?page=0&size=25",
+      "role": "MANAGER",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 327
+    },
+    {
+      "name": "Manager notices",
+      "method": "GET",
+      "path": "/api/manager/notices",
+      "role": "MANAGER",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 312
+    },
+    {
+      "name": "Manager notices page",
+      "method": "GET",
+      "path": "/api/manager/notices/page?page=0&size=25",
+      "role": "MANAGER",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 309
+    },
+    {
+      "name": "Manager feedback",
+      "method": "GET",
+      "path": "/api/manager/feedback",
+      "role": "MANAGER",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 305
+    },
+    {
+      "name": "Manager feedback page",
+      "method": "GET",
+      "path": "/api/manager/feedback/page?page=0&size=25",
+      "role": "MANAGER",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 314
+    },
+    {
+      "name": "Manager patients",
+      "method": "GET",
+      "path": "/api/manager/patients",
+      "role": "MANAGER",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 347
+    },
+    {
+      "name": "Manager patients page",
+      "method": "GET",
+      "path": "/api/manager/patients/page?page=0&size=25",
+      "role": "MANAGER",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 327
+    },
+    {
+      "name": "Manager appointments",
+      "method": "GET",
+      "path": "/api/manager/appointments",
+      "role": "MANAGER",
+      "expectedStatus": "200",
+      "actualStatus": 400,
+      "passed": false,
+      "status": "failed",
+      "message": "{\"message\":\"The request format or parameter value is invalid.\"}",
+      "durationMs": 282
+    },
+    {
+      "name": "Manager appointments page",
+      "method": "GET",
+      "path": "/api/manager/appointments/page?page=0&size=25",
+      "role": "MANAGER",
+      "expectedStatus": "200",
+      "actualStatus": 400,
+      "passed": false,
+      "status": "failed",
+      "message": "{\"message\":\"The request format or parameter value is invalid.\"}",
+      "durationMs": 288
+    },
+    {
+      "name": "Manager reports",
+      "method": "GET",
+      "path": "/api/manager/reports",
+      "role": "MANAGER",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 488
+    },
+    {
+      "name": "Doctor overview",
+      "method": "GET",
+      "path": "/api/doctor/overview",
+      "role": "DOCTOR",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 341
+    },
+    {
+      "name": "Doctor sessions",
+      "method": "GET",
+      "path": "/api/doctor/sessions",
+      "role": "DOCTOR",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 329
+    },
+    {
+      "name": "Doctor patients",
+      "method": "GET",
+      "path": "/api/doctor/patients",
+      "role": "DOCTOR",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 338
+    },
+    {
+      "name": "Cashier payments",
+      "method": "GET",
+      "path": "/api/cashier/payments",
+      "role": "CASHIER",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 313
+    },
+    {
+      "name": "Cashier balance",
+      "method": "GET",
+      "path": "/api/cashier/balance",
+      "role": "CASHIER",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 308
+    },
+    {
+      "name": "Cashier cannot access admin",
+      "method": "GET",
+      "path": "/api/admin/users",
+      "role": "CASHIER",
+      "expectedStatus": "403",
+      "actualStatus": 403,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 304
+    },
+    {
+      "name": "Pharmacy prescriptions",
+      "method": "GET",
+      "path": "/api/pharmacy/prescriptions",
+      "role": "PHARMACY",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 348
+    },
+    {
+      "name": "Pharmacy cannot access admin",
+      "method": "GET",
+      "path": "/api/admin/users",
+      "role": "PHARMACY",
+      "expectedStatus": "403",
+      "actualStatus": 403,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 294
+    }
+  ],
+  "routeInventory": [
+    {
+      "route": "POST /api/auth/register",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "POST /api/auth/login",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "POST /api/auth/logout",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/auth/me",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/auth/websocket-token",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "POST /api/auth/change-password",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/appointments",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/appointments",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/appointments/mine",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/appointments/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/appointments/session/{sessionId}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/appointments/patient/{patientId}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/appointments/{id}/cancel",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/appointments/{id}/status",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/cashier/payments",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "POST /api/cashier/payments",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PUT /api/cashier/payments/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/cashier/balance",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/doctors",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/doctors/search",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/doctors/specialisation/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/doctors/active",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/doctors/public",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/doctors/public/search",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/doctors/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/doctors",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PUT /api/doctors/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/doctors/{id}/deactivate",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/doctors/{id}/active",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/doctors/{id}/fee",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PUT /api/doctors/{id}/fee",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/doctors/{id}/qualifications",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PUT /api/doctors/{id}/qualifications",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/doctor/overview",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/doctor/sessions",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/doctor/patients",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "PATCH /api/doctor/appointments/{id}/status",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/doctor/appointments/{id}/consultation",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PUT /api/doctor/appointments/{id}/consultation",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/doctor/appointments/{id}/consultation/open",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/doctor/consultations/{id}/messages",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/doctor/consultations/{id}/messages",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/consultations/appointment/{appointmentId}/open",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PUT /api/consultations/appointment/{appointmentId}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/consultations/appointment/{appointmentId}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/consultations/{id}/messages",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/consultations/{id}/messages",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/rooms",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/rooms/active",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/rooms",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "PUT /api/rooms/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/rooms/{id}/active",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/notices",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "POST /api/local-fixtures/sessions",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/local-fixtures/appointments",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/queue/sessions/{sessionId}/next",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/queue/appointments/{id}/arrive",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/queue/appointments/{id}/complete",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/queue/appointments/{id}/no-show",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/queue/sessions/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/queue/sessions/{id}/mine",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/specialisations",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "PUT /api/specialisations/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/specialisations/{id}/active",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/specialisations",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/specialisations/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/specialisations/search",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/admin/users",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/admin/users",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "PATCH /api/admin/users/{id}/active",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/admin/users/{id}/reset-password",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/admin/audit-logs",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/payments",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/payments/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/payments",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/payments/appointment/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/payments/{id}/status",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/payments/status/{status}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/payments/revenue/total",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/payments/revenue",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/payments/report",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/pharmacy/prescriptions",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "PATCH /api/pharmacy/prescriptions/{id}/dispense",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/manager/overview",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/manager/payments",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/manager/payments/page",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/manager/payments",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PUT /api/manager/payments/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/manager/notices",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/manager/notices/page",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/manager/notices",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PUT /api/manager/notices/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "DELETE /api/manager/notices/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/manager/feedback",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/manager/feedback/page",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/manager/feedback/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "DELETE /api/manager/feedback/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/manager/patients",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/manager/patients/page",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/manager/appointments",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/manager/appointments/page",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/manager/appointments/{id}/status",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/manager/reports",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/notifications/mine",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "PATCH /api/notifications/{id}/read",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/patients/me",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "PUT /api/patients/me",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/sessions",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/sessions/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/sessions",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "PUT /api/sessions/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/sessions/{id}/open",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/sessions/{id}/close",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/sessions/{id}/start",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/sessions/{id}/next",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/sessions/{id}/delay",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/sessions/{id}/cancel",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/sessions/availability",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/feedback/mine",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "POST /api/feedback/appointments/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    }
+  ]
+}

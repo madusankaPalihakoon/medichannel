@@ -1,0 +1,901 @@
+{
+  "application": "MediChannel",
+  "baseUrl": "https://api.medichannel.online",
+  "runId": "20261212-115537",
+  "startedAtUtc": "2026-12-12T11:55:53.1025230Z",
+  "writesEnabled": false,
+  "destructiveEnabled": false,
+  "generatedCustomer": {
+    "email": "api.test.20261212115537@medichannel.local",
+    "nic": "199001396246",
+    "passwordSavedSeparately": true
+  },
+  "summary": {
+    "total": 23,
+    "passed": 10,
+    "failed": 11,
+    "skipped": 2,
+    "routesInInventory": 120,
+    "routesExecuted": 17
+  },
+  "results": [
+    {
+      "name": "Actuator health",
+      "method": "GET",
+      "path": "/actuator/health",
+      "role": "anonymous",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 1093
+    },
+    {
+      "name": "CSRF bootstrap",
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "role": "anonymous",
+      "expectedStatus": "204",
+      "actualStatus": 204,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 808
+    },
+    {
+      "name": "Public notices",
+      "method": "GET",
+      "path": "/api/notices",
+      "role": "anonymous",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 883
+    },
+    {
+      "name": "Public doctors",
+      "method": "GET",
+      "path": "/api/doctors/public",
+      "role": "anonymous",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 816
+    },
+    {
+      "name": "Public doctor search",
+      "method": "GET",
+      "path": "/api/doctors/public/search",
+      "role": "anonymous",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 972
+    },
+    {
+      "name": "Active doctors",
+      "method": "GET",
+      "path": "/api/doctors/active",
+      "role": "anonymous",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 849
+    },
+    {
+      "name": "Doctor keyword search",
+      "method": "GET",
+      "path": "/api/doctors/search?keyword=doctor",
+      "role": "anonymous",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 902
+    },
+    {
+      "name": "Public specialisations",
+      "method": "GET",
+      "path": "/api/specialisations",
+      "role": "anonymous",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 837
+    },
+    {
+      "name": "Specialisation search",
+      "method": "GET",
+      "path": "/api/specialisations/search?keyword=medicine",
+      "role": "anonymous",
+      "expectedStatus": "200",
+      "actualStatus": 400,
+      "passed": false,
+      "status": "failed",
+      "message": "{\"message\":\"The request format or parameter value is invalid.\"}",
+      "durationMs": 823
+    },
+    {
+      "name": "Public sessions",
+      "method": "GET",
+      "path": "/api/sessions",
+      "role": "anonymous",
+      "expectedStatus": "200",
+      "actualStatus": 200,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 956
+    },
+    {
+      "name": "Session availability",
+      "method": "GET",
+      "path": "/api/sessions/availability",
+      "role": "anonymous",
+      "expectedStatus": "200",
+      "actualStatus": 400,
+      "passed": false,
+      "status": "failed",
+      "message": "{\"message\":\"The request format or parameter value is invalid.\"}",
+      "durationMs": 944
+    },
+    {
+      "name": "Rooms unauthenticated",
+      "method": "GET",
+      "path": "/api/rooms",
+      "role": "anonymous",
+      "expectedStatus": "401,403",
+      "actualStatus": 401,
+      "passed": true,
+      "status": "passed",
+      "message": "",
+      "durationMs": 863
+    },
+    {
+      "name": "Register generated customer",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "role": "CUSTOMER",
+      "expectedStatus": "201",
+      "actualStatus": 0,
+      "passed": true,
+      "status": "skipped",
+      "message": "Writes disabled; rerun with -AllowWrites.",
+      "durationMs": 0
+    },
+    {
+      "name": "Customer current user",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "role": "CUSTOMER",
+      "expectedStatus": "200",
+      "actualStatus": 401,
+      "passed": false,
+      "status": "failed",
+      "message": "{\"timestamp\":\"2026-12-12T11:55:49.44224981\",\"status\":401,\"error\":\"Unauthorized\",\"message\":\"Authentication required. Please log in to access this resource.\",\"path\":\"/api/auth/me\"}",
+      "durationMs": 870
+    },
+    {
+      "name": "Customer websocket token",
+      "method": "GET",
+      "path": "/api/auth/websocket-token",
+      "role": "CUSTOMER",
+      "expectedStatus": "200",
+      "actualStatus": 401,
+      "passed": false,
+      "status": "failed",
+      "message": "{\"timestamp\":\"2026-12-12T11:55:49.726374185\",\"status\":401,\"error\":\"Unauthorized\",\"message\":\"Authentication required. Please log in to access this resource.\",\"path\":\"/api/auth/websocket-token\"}",
+      "durationMs": 279
+    },
+    {
+      "name": "Customer patient profile",
+      "method": "GET",
+      "path": "/api/patients/me",
+      "role": "CUSTOMER",
+      "expectedStatus": "200",
+      "actualStatus": 401,
+      "passed": false,
+      "status": "failed",
+      "message": "{\"timestamp\":\"2026-12-12T11:55:50.021658204\",\"status\":401,\"error\":\"Unauthorized\",\"message\":\"Authentication required. Please log in to access this resource.\",\"path\":\"/api/patients/me\"}",
+      "durationMs": 298
+    },
+    {
+      "name": "Update customer profile",
+      "method": "PUT",
+      "path": "/api/patients/me",
+      "role": "CUSTOMER",
+      "expectedStatus": "200",
+      "actualStatus": 0,
+      "passed": true,
+      "status": "skipped",
+      "message": "Writes disabled; rerun with -AllowWrites.",
+      "durationMs": 0
+    },
+    {
+      "name": "Customer appointments",
+      "method": "GET",
+      "path": "/api/appointments/mine",
+      "role": "CUSTOMER",
+      "expectedStatus": "200",
+      "actualStatus": 401,
+      "passed": false,
+      "status": "failed",
+      "message": "{\"timestamp\":\"2026-12-12T11:55:50.326658162\",\"status\":401,\"error\":\"Unauthorized\",\"message\":\"Authentication required. Please log in to access this resource.\",\"path\":\"/api/appointments/mine\"}",
+      "durationMs": 367
+    },
+    {
+      "name": "Customer feedback",
+      "method": "GET",
+      "path": "/api/feedback/mine",
+      "role": "CUSTOMER",
+      "expectedStatus": "200",
+      "actualStatus": 401,
+      "passed": false,
+      "status": "failed",
+      "message": "{\"timestamp\":\"2026-12-12T11:55:50.694473562\",\"status\":401,\"error\":\"Unauthorized\",\"message\":\"Authentication required. Please log in to access this resource.\",\"path\":\"/api/feedback/mine\"}",
+      "durationMs": 322
+    },
+    {
+      "name": "Customer notifications",
+      "method": "GET",
+      "path": "/api/notifications/mine",
+      "role": "CUSTOMER",
+      "expectedStatus": "200",
+      "actualStatus": 401,
+      "passed": false,
+      "status": "failed",
+      "message": "{\"timestamp\":\"2026-12-12T11:55:51.013232463\",\"status\":401,\"error\":\"Unauthorized\",\"message\":\"Authentication required. Please log in to access this resource.\",\"path\":\"/api/notifications/mine\"}",
+      "durationMs": 358
+    },
+    {
+      "name": "Customer cannot access admin",
+      "method": "GET",
+      "path": "/api/admin/users",
+      "role": "CUSTOMER",
+      "expectedStatus": "403",
+      "actualStatus": 401,
+      "passed": false,
+      "status": "failed",
+      "message": "{\"timestamp\":\"2026-12-12T11:55:51.365363603\",\"status\":401,\"error\":\"Unauthorized\",\"message\":\"Authentication required. Please log in to access this resource.\",\"path\":\"/api/admin/users\"}",
+      "durationMs": 332
+    },
+    {
+      "name": "Customer cannot access manager",
+      "method": "GET",
+      "path": "/api/manager/overview",
+      "role": "CUSTOMER",
+      "expectedStatus": "403",
+      "actualStatus": 401,
+      "passed": false,
+      "status": "failed",
+      "message": "{\"timestamp\":\"2026-12-12T11:55:51.701557525\",\"status\":401,\"error\":\"Unauthorized\",\"message\":\"Authentication required. Please log in to access this resource.\",\"path\":\"/api/manager/overview\"}",
+      "durationMs": 285
+    },
+    {
+      "name": "Login ADMIN",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "role": "ADMIN",
+      "expectedStatus": "200",
+      "actualStatus": 401,
+      "passed": false,
+      "status": "failed",
+      "message": "{\"message\":\"Invalid email or password.\"}",
+      "durationMs": 340
+    }
+  ],
+  "routeInventory": [
+    {
+      "route": "POST /api/auth/register",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/auth/login",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "POST /api/auth/logout",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/auth/me",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/auth/websocket-token",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "POST /api/auth/change-password",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/appointments",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/appointments",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/appointments/mine",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/appointments/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/appointments/session/{sessionId}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/appointments/patient/{patientId}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/appointments/{id}/cancel",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/appointments/{id}/status",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/cashier/payments",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/cashier/payments",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PUT /api/cashier/payments/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/cashier/balance",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/doctors",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/doctors/search",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/doctors/specialisation/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/doctors/active",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/doctors/public",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/doctors/public/search",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/doctors/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/doctors",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PUT /api/doctors/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/doctors/{id}/deactivate",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/doctors/{id}/active",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/doctors/{id}/fee",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PUT /api/doctors/{id}/fee",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/doctors/{id}/qualifications",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PUT /api/doctors/{id}/qualifications",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/doctor/overview",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/doctor/sessions",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/doctor/patients",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/doctor/appointments/{id}/status",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/doctor/appointments/{id}/consultation",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PUT /api/doctor/appointments/{id}/consultation",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/doctor/appointments/{id}/consultation/open",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/doctor/consultations/{id}/messages",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/doctor/consultations/{id}/messages",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/consultations/appointment/{appointmentId}/open",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PUT /api/consultations/appointment/{appointmentId}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/consultations/appointment/{appointmentId}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/consultations/{id}/messages",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/consultations/{id}/messages",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/rooms",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/rooms/active",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/rooms",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PUT /api/rooms/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/rooms/{id}/active",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/notices",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "POST /api/local-fixtures/sessions",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/local-fixtures/appointments",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/queue/sessions/{sessionId}/next",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/queue/appointments/{id}/arrive",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/queue/appointments/{id}/complete",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/queue/appointments/{id}/no-show",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/queue/sessions/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/queue/sessions/{id}/mine",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/specialisations",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PUT /api/specialisations/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/specialisations/{id}/active",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/specialisations",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/specialisations/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/specialisations/search",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/admin/users",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/admin/users",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "PATCH /api/admin/users/{id}/active",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/admin/users/{id}/reset-password",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/admin/audit-logs",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/payments",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/payments/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/payments",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/payments/appointment/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/payments/{id}/status",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/payments/status/{status}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/payments/revenue/total",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/payments/revenue",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/payments/report",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/pharmacy/prescriptions",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/pharmacy/prescriptions/{id}/dispense",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/manager/overview",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/manager/payments",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/manager/payments/page",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/manager/payments",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PUT /api/manager/payments/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/manager/notices",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/manager/notices/page",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/manager/notices",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PUT /api/manager/notices/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "DELETE /api/manager/notices/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/manager/feedback",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/manager/feedback/page",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/manager/feedback/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "DELETE /api/manager/feedback/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/manager/patients",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/manager/patients/page",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/manager/appointments",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/manager/appointments/page",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/manager/appointments/{id}/status",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/manager/reports",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/notifications/mine",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "PATCH /api/notifications/{id}/read",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/patients/me",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "PUT /api/patients/me",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/sessions",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/sessions/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "POST /api/sessions",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PUT /api/sessions/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/sessions/{id}/open",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/sessions/{id}/close",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/sessions/{id}/start",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/sessions/{id}/next",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/sessions/{id}/delay",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "PATCH /api/sessions/{id}/cancel",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    },
+    {
+      "route": "GET /api/sessions/availability",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "GET /api/feedback/mine",
+      "tested": true,
+      "note": "executed"
+    },
+    {
+      "route": "POST /api/feedback/appointments/{id}",
+      "tested": false,
+      "note": "requires a dependent fixture or role-specific write"
+    }
+  ]
+}
